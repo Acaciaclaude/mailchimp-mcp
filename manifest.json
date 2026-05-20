@@ -1,0 +1,51 @@
+{
+  "dxt_version": "0.1",
+  "name": "mailchimp-mcp",
+  "display_name": "Mailchimp",
+  "version": "1.0.0",
+  "description": "Manage Mailchimp audiences, members, and campaigns directly from Claude.",
+  "author": {
+    "name": "Acacia Natural Med"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/index.js"],
+      "env": {
+        "MAILCHIMP_API_KEY": "${user_config.MAILCHIMP_API_KEY}",
+        "MAILCHIMP_SERVER_PREFIX": "${user_config.MAILCHIMP_SERVER_PREFIX}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "list_audiences", "description": "List all Mailchimp audiences" },
+    { "name": "get_audience", "description": "Get details for a specific audience" },
+    { "name": "get_members", "description": "Get members of an audience" },
+    { "name": "get_member", "description": "Look up a member by email" },
+    { "name": "add_member", "description": "Subscribe someone to an audience" },
+    { "name": "update_member", "description": "Update a member's details" },
+    { "name": "archive_member", "description": "Remove a member from an audience" },
+    { "name": "search_members", "description": "Search members by name or email" },
+    { "name": "list_campaigns", "description": "List campaigns" },
+    { "name": "get_campaign", "description": "Get campaign details" },
+    { "name": "create_campaign", "description": "Create a new campaign" },
+    { "name": "get_campaign_report", "description": "Get campaign performance stats" }
+  ],
+  "user_config": {
+    "MAILCHIMP_API_KEY": {
+      "type": "string",
+      "title": "Mailchimp API Key",
+      "description": "Your Mailchimp API key (Account > Extras > API Keys). Ends with -us6 or similar.",
+      "required": true,
+      "secret": true
+    },
+    "MAILCHIMP_SERVER_PREFIX": {
+      "type": "string",
+      "title": "Server Prefix",
+      "description": "The prefix at the end of your API key (e.g. us6)",
+      "required": true
+    }
+  }
+}
